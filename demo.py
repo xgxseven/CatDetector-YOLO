@@ -1,5 +1,5 @@
 """
-跨平台推理示例
+跨平台推理示例.
 ==============
 不依赖硬编码绝对路径，可直接在本项目根目录运行。
 
@@ -20,17 +20,17 @@ from detect_cats import CatDetector
 
 def parse_args():
     parser = argparse.ArgumentParser(description="CatDetector-YOLO 推理示例")
-    parser.add_argument("--weights", type=str, required=True,
-                        help="模型权重路径，例如 runs/detect/train14/weights/best.pt")
-    parser.add_argument("--source", type=str, required=True,
-                        help="输入源：图片路径 / 文件夹路径 / 视频路径 / 摄像头索引 0")
-    parser.add_argument("--mode", type=str, default="image",
-                        choices=["image", "folder", "camera", "video"],
-                        help="推理模式，默认 image")
-    parser.add_argument("--conf", type=float, default=0.5,
-                        help="置信度阈值，默认 0.5")
-    parser.add_argument("--save-dir", type=str, default=None,
-                        help="结果保存目录（image/folder 模式有效）")
+    parser.add_argument(
+        "--weights", type=str, required=True, help="模型权重路径，例如 runs/detect/train14/weights/best.pt"
+    )
+    parser.add_argument(
+        "--source", type=str, required=True, help="输入源：图片路径 / 文件夹路径 / 视频路径 / 摄像头索引 0"
+    )
+    parser.add_argument(
+        "--mode", type=str, default="image", choices=["image", "folder", "camera", "video"], help="推理模式，默认 image"
+    )
+    parser.add_argument("--conf", type=float, default=0.5, help="置信度阈值，默认 0.5")
+    parser.add_argument("--save-dir", type=str, default=None, help="结果保存目录（image/folder 模式有效）")
     return parser.parse_args()
 
 
