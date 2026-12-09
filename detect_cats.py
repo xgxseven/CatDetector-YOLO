@@ -1,16 +1,18 @@
-from ultralytics import YOLO
-import cv2
 import os
+
+import cv2
+
+from ultralytics import YOLO
 
 
 class CatDetector:
     def __init__(self, model_path):
-        """初始化猫检测器"""
+        """初始化猫检测器."""
         self.model = YOLO(model_path)
         print(f"模型加载成功: {model_path}")
 
-    def detect_image(self, image_path, save_dir=r'val_cat_result\detection_results', conf=0.5):
-        """检测单张图片"""
+    def detect_image(self, image_path, save_dir=r"val_cat_result\detection_results", conf=0.5):
+        """检测单张图片."""
         if not os.path.exists(image_path):
             print(f"错误: 图片文件不存在 - {image_path}")
             return
@@ -31,7 +33,7 @@ class CatDetector:
             # 生成输出文件名
             base_name = os.path.basename(image_path)
             name_without_ext = os.path.splitext(base_name)[0]
-            output_path = os.path.join(save_dir, f'detected_{name_without_ext}.jpg')
+            output_path = os.path.join(save_dir, f"detected_{name_without_ext}.jpg")
 
             # 保存结果图片
             result.save(filename=output_path)
@@ -49,8 +51,8 @@ class CatDetector:
             else:
                 print("未检测到猫")
 
-    def detect_video(self, video_path=0, save_path=r'val_cat_result\output_video.mp4', conf=0.5):
-        """检测视频或摄像头"""
+    def detect_video(self, video_path=0, save_path=r"val_cat_result\output_video.mp4", conf=0.5):
+        """检测视频或摄像头."""
         cap = cv2.VideoCapture(video_path)
 
         if not cap.isOpened():
@@ -62,7 +64,7 @@ class CatDetector:
             fps = cap.get(cv2.CAP_PROP_FPS)
             width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
             height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
             out = cv2.VideoWriter(save_path, fourcc, fps, (width, height))
             print(f"开始处理视频: {video_path}")
         else:
@@ -84,7 +86,7 @@ class CatDetector:
             annotated_frame = results[0].plot()
 
             # 显示结果
-            cv2.imshow('Cat Detection', annotated_frame)
+            cv2.imshow("Cat Detection", annotated_frame)
 
             # 保存视频（如果是视频文件）
             if video_path != 0:
@@ -95,7 +97,7 @@ class CatDetector:
                 print(f"已处理 {frame_count} 帧")
 
             # 按q退出
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            if cv2.waitKey(1) & 0xFF == ord("q"):
                 print("用户中断检测")
                 break
 
@@ -106,8 +108,8 @@ class CatDetector:
         cv2.destroyAllWindows()
         print(f"总共处理 {frame_count} 帧")
 
-    def detect_folder(self, folder_path, save_dir=r'val_cat_result\batch_results', conf=0.5):
-        """批量检测文件夹中的所有图片"""
+    def detect_folder(self, folder_path, save_dir=r"val_cat_result\batch_results", conf=0.5):
+        """批量检测文件夹中的所有图片."""
         if not os.path.exists(folder_path):
             print(f"错误: 文件夹不存在 - {folder_path}")
             return
@@ -116,10 +118,9 @@ class CatDetector:
             os.makedirs(save_dir)
 
         # 支持的图片格式
-        image_extensions = ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']
+        image_extensions = [".jpg", ".jpeg", ".png", ".bmp", ".tiff"]
 
-        image_files = [f for f in os.listdir(folder_path)
-                       if any(f.lower().endswith(ext) for ext in image_extensions)]
+        image_files = [f for f in os.listdir(folder_path) if any(f.lower().endswith(ext) for ext in image_extensions)]
 
         if not image_files:
             print(f"在文件夹 {folder_path} 中未找到图片文件")
@@ -138,7 +139,7 @@ class CatDetector:
 
                 # 保存结果
                 for result in results:
-                    output_path = os.path.join(save_dir, f'detected_{filename}')
+                    output_path = os.path.join(save_dir, f"detected_{filename}")
                     result.save(filename=output_path)
                     success_count += 1
 
@@ -157,9 +158,9 @@ class CatDetector:
 
 
 def main():
-    """主函数 - 提供交互式选择"""
+    """主函数 - 提供交互式选择."""
     # 初始化检测器
-    model_path = 'D:/ultralytics-main/runs/detect/train14/weights/best.pt'
+    model_path = "D:/ultralytics-main/runs/detect/train14/weights/best.pt"
 
     if not os.path.exists(model_path):
         print(f"错误: 模型文件不存在 - {model_path}")
@@ -180,7 +181,7 @@ def main():
 
         choice = input("请选择功能 (1-5): ").strip()
 
-        if choice == '1':
+        if choice == "1":
             image_path = input("请输入图片路径: ").strip()
             conf = input("请输入置信度阈值 (默认: 0.5): ").strip()
             if not conf:
@@ -189,7 +190,7 @@ def main():
                 conf = float(conf)
             detector.detect_image(image_path, conf=conf)
 
-        elif choice == '2':
+        elif choice == "2":
             folder_path = input("请输入图片文件夹路径: ").strip()
             conf = input("请输入置信度阈值 (默认: 0.5): ").strip()
             if not conf:
@@ -198,15 +199,15 @@ def main():
                 conf = float(conf)
             detector.detect_folder(folder_path, conf=conf)
 
-        elif choice == '3':
+        elif choice == "3":
             print("启动摄像头检测...")
             detector.detect_video(0)  # 0表示默认摄像头
 
-        elif choice == '4':
+        elif choice == "4":
             video_path = input("请输入视频文件路径: ").strip()
             save_path = input("请输入输出视频路径 (默认: val_cat_result/output_video): ").strip()
             if not save_path:
-                save_path = r'val_cat_result\output_video'
+                save_path = r"val_cat_result\output_video"
             conf = input("请输入置信度阈值 (默认: 0.5): ").strip()
             if not conf:
                 conf = 0.5
@@ -214,7 +215,7 @@ def main():
                 conf = float(conf)
             detector.detect_video(video_path, save_path, conf)
 
-        elif choice == '5':
+        elif choice == "5":
             print("退出系统")
             break
 
