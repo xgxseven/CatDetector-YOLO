@@ -79,7 +79,7 @@ pip install -r requirements.txt
 
 ```yaml
 nc: 1
-names: ['头部']
+names: ["头部"]
 ```
 
 **数据未随仓库发布**（原数据集约 2.2 GB，超出 GitHub 单仓库实用体积）。如需复现：
@@ -97,12 +97,16 @@ names: ['头部']
 `train.py` 中的数据集路径为本地绝对路径，运行前请改为你的实际路径：
 
 ```python
-model = YOLO('ultralytics/cfg/models/v8/yolov8-SimAM.yaml')
-model.load('yolov8n.pt')  # 加载官方预训练权重
+model = YOLO("ultralytics/cfg/models/v8/yolov8-SimAM.yaml")
+model.load("yolov8n.pt")  # 加载官方预训练权重
 results = model.train(
-    data='dataset/data.yaml',  # ← 改成你的路径
-    epochs=200, batch=16, imgsz=640,
-    device=0, optimizer='SGD', amp=True,
+    data="dataset/data.yaml",  # ← 改成你的路径
+    epochs=200,
+    batch=16,
+    imgsz=640,
+    device=0,
+    optimizer="SGD",
+    amp=True,
 )
 ```
 
@@ -126,19 +130,19 @@ python detect_cats.py
 ```python
 from detect_cats import CatDetector
 
-detector = CatDetector('runs/detect/train14/weights/best.pt')
+detector = CatDetector("runs/detect/train14/weights/best.pt")
 
-detector.detect_image('val_cat_image/1.jpg', conf=0.5)      # 单图
-detector.detect_folder('val_cat_image', conf=0.5)          # 批量
-detector.detect_video(0)                                   # 摄像头实时
-detector.detect_video('val_cat_image/5.mp4')               # 视频文件
+detector.detect_image("val_cat_image/1.jpg", conf=0.5)  # 单图
+detector.detect_folder("val_cat_image", conf=0.5)  # 批量
+detector.detect_video(0)  # 摄像头实时
+detector.detect_video("val_cat_image/5.mp4")  # 视频文件
 ```
 
 **方式 C：跨平台命令行示例**（推荐给非 Windows 环境）
 
 ```bash
 python demo.py --weights runs/detect/train14/weights/best.pt \
-               --source path/to/image.jpg --mode image --conf 0.5
+  --source path/to/image.jpg --mode image --conf 0.5
 ```
 
 > 模型权重 `best.pt` 未随仓库发布（约 6 MB）。训练后会自动生成于 `runs/detect/train*/weights/`。
@@ -149,11 +153,11 @@ python demo.py --weights runs/detect/train14/weights/best.pt \
 
 在自建数据集上完成 4 组 200 轮对比实验，最终轮指标如下：
 
-| 实验 | Precision | Recall | mAP50 | mAP50-95 |
-|------|-----------|--------|-------|----------|
-| train11 | 0.9975 | 1.0000 | 0.9950 | 0.9436 |
-| train12 | 0.9995 | 0.9979 | 0.9950 | 0.9363 |
-| train13 | 0.9894 | 0.9927 | 0.9939 | 0.8429 |
+| 实验        | Precision  | Recall     | mAP50      | mAP50-95   |
+| ----------- | ---------- | ---------- | ---------- | ---------- |
+| train11     | 0.9975     | 1.0000     | 0.9950     | 0.9436     |
+| train12     | 0.9995     | 0.9979     | 0.9950     | 0.9363     |
+| train13     | 0.9894     | 0.9927     | 0.9939     | 0.8429     |
 | **train14** | **0.9987** | **0.9996** | **0.9949** | **0.9476** |
 
 <div align="center">
@@ -173,5 +177,5 @@ python demo.py --weights runs/detect/train14/weights/best.pt \
 ## 致谢与许可
 
 - 本项目基于 [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics)（v8.3.216）构建，遵循其 **AGPL-3.0** 开源协议。框架的原始 README 保留在 `UPSTREAM_README.md`，版权归 Ultralytics 所有。
-- SimAM 模块参考自论文 [*SimAM: A Simple, Parameter-Free Attention Module for Convolutional Neural Networks*](https://proceedings.mlr.press/v139/yang21o.html)（ICML 2021）。
+- SimAM 模块参考自论文 [_SimAM: A Simple, Parameter-Free Attention Module for Convolutional Neural Networks_](https://proceedings.mlr.press/v139/yang21o.html)（ICML 2021）。
 - 本项目中自定义代码（应用层脚本、模型配置、实验记录）同样以 AGPL-3.0 协议开源。
