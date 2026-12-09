@@ -1,0 +1,16 @@
+# 数据集配置模板
+# 使用方法：复制本文件为 dataset/data.yaml，并按实际情况修改路径与类别
+
+# 数据集根目录（可选，设置后 train/val/test 可写相对路径）
+# path: ./dataset
+
+# 训练集 / 验证集 / 测试集图像路径
+train: dataset/images/train
+val: dataset/images/val
+test: dataset/images/test
+
+# 类别数量
+nc: 1
+
+# 类别名称（单类别：猫头部）
+names: ['头部']
